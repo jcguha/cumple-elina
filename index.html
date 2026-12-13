@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>¡Elina cumple 3! | Invitación Three-Rex</title>
+  <meta name="claude:search" content="Invitación digital para una fiesta infantil de cumpleaños número 3 con temática de dinosaurios en colores pastel (Three Rex). Muestra cuenta regresiva, misa y recepción con mapas, mensaje sobre vestimenta libre, mesa de regalos y botón para confirmar asistencia. Estilo tierno con dinosaurios ilustrados, arcoíris y confeti." />
 
   <!-- Google Fonts: Tipografías juguetonas Estilo A, caligrafía elegante y lectura limpia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -950,34 +951,6 @@
     }
 
     /* ------------------------------------------------------------
-     * 6. Botón Confirmar Asistencia (Google Forms directo)
-     * ------------------------------------------------------------ */
-    function setupRsvpButton() {
-      const rsvpBtn = document.getElementById("btn-rsvp");
-      const modal = document.getElementById("rsvp-modal");
-      const closeModalBtn = document.getElementById("btn-close-modal");
-      if (!rsvpBtn) return;
-
-      rsvpBtn.addEventListener("click", (e) => {
-        const url = (CONFIG.googleFormUrl || "").trim();
-        if (!url || url.includes("TU_FORMULARIO_AQUI")) {
-          e.preventDefault();
-          if (modal) {
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-          }
-        }
-      });
-
-      if (closeModalBtn && modal) {
-        closeModalBtn.addEventListener("click", () => {
-          modal.classList.add("hidden");
-          modal.classList.remove("flex");
-        });
-      }
-    }
-
-    /* ------------------------------------------------------------
      * 3. Cuenta Regresiva en tiempo real hacia el 23 de Enero 2027
      * ------------------------------------------------------------ */
     function startCountdown() {
@@ -1142,14 +1115,14 @@
         modal.classList.remove("flex");
       };
 
-      rsvpBtn.addEventListener("click", () => {
+      rsvpBtn.addEventListener("click", (e) => {
         const url = (CONFIG.googleFormUrl || "").trim();
         const isPlaceholder = !url || url.includes("TU_FORMULARIO_AQUI");
 
+        // Con un enlace real, el propio <a href target="_blank"> abre el formulario.
         if (isPlaceholder) {
+          e.preventDefault();
           openModal();
-        } else {
-          window.open(url, "_blank", "noopener,noreferrer");
         }
       });
 
