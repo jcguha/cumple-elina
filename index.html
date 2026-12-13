@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>¡Elina cumple 3! | Invitación Three-Rex</title>
+
+  <!-- Google Fonts: Tipografías juguetonas Estilo A, caligrafía elegante y lectura limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papel: '#FFFFFF',
+            cremaSuave: '#FDF9F7',
+            rosaPastel: '#F29EB4',
+            rosaSuave: '#FCE8EE',
+            rosaFuerte: '#E06D8D',
+            salviaPastel: '#82B5A0',
+            salviaSuave: '#E4F2EC',
+            lavandaPastel: '#A692C8',
+            lavandaSuave: '#EFEBF7',
+            amarilloPastel: '#F5CA6B',
+            amarilloSuave: '#FEF6E2',
+            tinta: '#463E4D',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            script: ['Pacifico', 'cursive'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+          boxShadow: {
+            invitacion: '0 18px 46px -12px rgba(166, 146, 200, 0.28)',
+            tarjeta: '0 8px 24px -8px rgba(70, 62, 77, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Fondo exterior en tonos pastel suaves */
+    body {
+      background-color: #FDF8F5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 166, 184, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(247, 212, 136, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 14% 72%, rgba(195, 177, 225, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 86% 85%, rgba(157, 200, 185, 0.24) 0%, transparent 42%);
+      color: #463E4D;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Tarjeta estilo cartulina infantil con sutil textura limpia */
+    .card-paper {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(rgba(244, 166, 184, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(157, 200, 185, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes wiggleGentle {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    .animate-float-soft {
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+
+    .animate-wiggle-gentle {
+      animation: wiggleGentle 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Aparición suave al desplazarse */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-rosaPastel/40 selection:text-tinta">
+
+  <!-- Lienzo para confeti pastel -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenedor principal responsivo amplio (móvil y escritorio max-w-3xl) -->
+  <main class="relative w-full max-w-3xl mx-auto px-4 pt-5 pb-12 sm:px-6 md:px-8 sm:pt-8 md:pt-10">
+
+    <!-- Tarjeta Principal de la Invitación Estilo A -->
+    <article class="card-paper relative rounded-[2rem] md:rounded-[2.5rem] shadow-invitacion border-2 border-rosaPastel/45 overflow-hidden">
+
+      <!-- ========================================================= -->
+      <!-- 1. CABECERA ILUSTRADA: GRID 3 COLUMNAS SIN AMONTONAMIENTO -->
+      <!-- ========================================================= -->
+      <header class="px-4 pt-6 pb-7 sm:px-8 md:px-12 md:pt-8 text-center">
+
+        <!-- Cuadrícula de 3 columnas independientes con espacio limpio entre cada SVG -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-5 md:gap-8 items-end w-full max-w-2xl mx-auto mb-5">
+
+          <!-- COLUMNA IZQUIERDA: T-Rex Rosa Princesa con Coronita y Varita -->
+          <div class="w-full max-w-[145px] sm:max-w-[175px] justify-self-start animate-float-soft">
+            <svg viewBox="0 0 220 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Tierno T-Rex rosa pastel con coronita y varita mágica">
+              <!-- Sombra del suelo -->
+              <ellipse cx="105" cy="204" rx="54" ry="9" fill="#F4A6B8" fill-opacity="0.22" />
+
+              <!-- Placas dorsales rosa empolvado -->
+              <path d="M76 62 L85 50 L93 64 Z" fill="#E37B99" />
+              <path d="M67 79 L74 66 L84 80 Z" fill="#E37B99" />
+              <path d="M60 98 L65 84 L77 98 Z" fill="#E37B99" />
+              <path d="M56 118 L59 104 L72 118 Z" fill="#E37B99" />
+              <path d="M55 138 L56 124 L69 138 Z" fill="#E37B99" />
+
+              <!-- Cuerpo, cola curva y cabeza redondeada mirando al centro -->
+              <path d="M80 46 C80 22, 146 22, 150 48 C154 66, 134 78, 116 78 C114 94, 126 114, 126 144 C126 174, 110 192, 88 192 L88 202 C88 208, 70 208, 70 202 L70 190 C44 185, 22 162, 18 130 C16 114, 24 110, 31 124 C38 142, 52 152, 66 150 C66 120, 70 82, 80 46 Z" fill="#F8BDD0" />
+
+              <!-- Patita delantera -->
+              <rect x="98" y="186" width="17" height="20" rx="8.5" fill="#F4A6B8" />
+
+              <!-- Pancita clara -->
+              <path d="M114 94 C126 112, 126 144, 112 166 C103 150, 103 116, 114 94 Z" fill="#FDE8EE" />
+
+              <!-- Coronita princesa -->
+              <g transform="translate(115, 24) rotate(12)">
+                <path d="M-14 9 L-16 -7 L-6 2 L0 -11 L6 2 L16 -7 L14 9 Z" fill="#F7D488" stroke="#E5B654" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="0" cy="2" r="2.3" fill="#E37B99" />
+              </g>
+
+              <!-- Ojito feliz cerrado -->
+              <path d="M118 46 C123 39, 132 39, 137 46" fill="none" stroke="#5E4958" stroke-width="3" stroke-linecap="round" />
+              <!-- Mejilla sonrojada -->
+              <ellipse cx="132" cy="57" rx="7.5" ry="4.5" fill="#E983A1" fill-opacity="0.55" />
+              <!-- Sonrisa -->
+              <path d="M123 65 C131 70, 141 68, 146 62" fill="none" stroke="#5E4958" stroke-width="2.6" stroke-linecap="round" />
+
+              <!-- Bracito y varita de estrella -->
+              <path d="M121 106 C132 106, 137 113, 132 117 C127 121, 121 118, 119 114" fill="#F4A6B8" />
+              <line x1="130" y1="122" x2="156" y2="80" stroke="#D9829D" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M156 68 L160 77 L170 78 L163 85 L165 94 L156 89 L147 94 L149 85 L142 78 L152 77 Z" fill="#F7D488" />
+            </svg>
+          </div>
+
+          <!-- COLUMNA CENTRAL: Arcoíris Bohemio Pastel + Hojitas y Flores -->
+          <div class="w-full max-w-[175px] sm:max-w-[215px] justify-self-center self-center">
+            <svg viewBox="0 0 260 160" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Arcoíris bohemio en tonos pastel con hojitas y flores">
+              <!-- Hojitas superiores -->
+              <ellipse cx="118" cy="18" rx="13" ry="6.5" transform="rotate(-32 118 18)" fill="#9DC8B9" />
+              <ellipse cx="142" cy="18" rx="13" ry="6.5" transform="rotate(32 142 18)" fill="#B6D9CD" />
+
+              <!-- Florecita izquierda -->
+              <g transform="translate(36, 36)">
+                <circle cx="0" cy="-9" r="6" fill="#F4A6B8" />
+                <circle cx="8.5" cy="-2.8" r="6" fill="#F4A6B8" />
+                <circle cx="5.2" cy="7.2" r="6" fill="#F4A6B8" />
+                <circle cx="-5.2" cy="7.2" r="6" fill="#F4A6B8" />
+                <circle cx="-8.5" cy="-2.8" r="6" fill="#F4A6B8" />
+                <circle cx="0" cy="0" r="4.5" fill="#F7D488" />
+              </g>
+
+              <!-- Florecita derecha -->
+              <g transform="translate(224, 36)">
+                <circle cx="0" cy="-9" r="6" fill="#C3B1E1" />
+                <circle cx="8.5" cy="-2.8" r="6" fill="#C3B1E1" />
+                <circle cx="5.2" cy="7.2" r="6" fill="#C3B1E1" />
+                <circle cx="-5.2" cy="7.2" r="6" fill="#C3B1E1" />
+                <circle cx="-8.5" cy="-2.8" r="6" fill="#C3B1E1" />
+                <circle cx="0" cy="0" r="4.5" fill="#F7D488" />
+              </g>
+
+              <!-- Arcoíris de 4 arcos centrados en (130, 144) -->
+              <g transform="translate(130, 144)" fill="none" stroke-linecap="round">
+                <path d="M-104 0 A104 104 0 0 1 104 0" stroke="#F7D488" stroke-width="15" />
+                <path d="M-82 0 A82 82 0 0 1 82 0" stroke="#F4A6B8" stroke-width="14" />
+                <path d="M-60 0 A60 60 0 0 1 60 0" stroke="#C3B1E1" stroke-width="13" />
+                <path d="M-39 0 A39 39 0 0 1 39 0" stroke="#9DC8B9" stroke-width="12" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- COLUMNA DERECHA: Triceratops Verde Salvia Pastel -->
+          <div class="w-full max-w-[145px] sm:max-w-[175px] justify-self-end animate-float-soft" style="animation-delay: 0.7s">
+            <svg viewBox="0 0 220 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Tierno triceratops verde salvia pastel con florecita">
+              <!-- Sombra del suelo -->
+              <ellipse cx="115" cy="204" rx="64" ry="9" fill="#9DC8B9" fill-opacity="0.24" />
+
+              <!-- Cuerpo gordito y colita mirando hacia el centro -->
+              <path d="M74 128 C84 98, 144 96, 166 128 C180 146, 190 152, 202 148 C209 146, 209 158, 198 167 C186 176, 174 178, 164 178 L164 198 C164 204, 146 204, 146 198 L146 180 L110 180 L110 198 C110 204, 92 204, 92 198 L92 176 C78 168, 70 150, 74 128 Z" fill="#9DC8B9" />
+
+              <!-- Patitas posteriores -->
+              <rect x="130" y="176" width="16" height="22" rx="8" fill="#82B5A0" />
+              <rect x="80" y="174" width="16" height="22" rx="8" fill="#82B5A0" />
+
+              <!-- Manchitas en el lomo -->
+              <circle cx="132" cy="130" r="6" fill="#C4E3D8" />
+              <circle cx="148" cy="138" r="4.8" fill="#C4E3D8" />
+              <circle cx="120" cy="144" r="4" fill="#C4E3D8" />
+
+              <!-- Volante festoneado de la cresta -->
+              <path d="M38 98 C26 84, 38 62, 55 64 C62 48, 88 48, 95 64 C112 62, 124 84, 112 98 C119 112, 105 128, 88 124 L62 124 C45 128, 31 112, 38 98 Z" fill="#78AD9A" />
+
+              <!-- Carita redondeada -->
+              <ellipse cx="75" cy="98" rx="30" ry="26" fill="#AED4C7" />
+
+              <!-- Cuernitos blancos -->
+              <path d="M57 79 L51 64 L66 74 Z" fill="#FFFDF9" />
+              <path d="M93 79 L99 64 L84 74 Z" fill="#FFFDF9" />
+              <path d="M71 98 L75 87 L79 98 Z" fill="#FFFDF9" />
+
+              <!-- Florecita rosa en la frente -->
+              <g transform="translate(75, 72) scale(0.85)">
+                <circle cx="0" cy="-8" r="5.5" fill="#F4A6B8" />
+                <circle cx="7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="0" cy="0" r="4" fill="#F7D488" />
+              </g>
+
+              <!-- Ojitos cerrados felices -->
+              <path d="M56 96 C60 90, 67 90, 71 96" fill="none" stroke="#465952" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M79 96 C83 90, 90 90, 94 96" fill="none" stroke="#465952" stroke-width="2.8" stroke-linecap="round" />
+              <!-- Mejillas -->
+              <ellipse cx="57" cy="105" rx="5.5" ry="3.6" fill="#F4A6B8" fill-opacity="0.65" />
+              <ellipse cx="93" cy="105" rx="5.5" ry="3.6" fill="#F4A6B8" fill-opacity="0.65" />
+              <!-- Sonrisa -->
+              <path d="M70 108 C73 113, 77 113, 80 108" fill="none" stroke="#465952" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Etiqueta Superior: Save the Date -->
+        <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rosaSuave border border-rosaPastel/60 text-rosaFuerte font-body font-bold text-xs sm:text-sm tracking-[0.22em] uppercase mb-2.5">
+          <span>✦</span>
+          <span>Save the Date</span>
+          <span>✦</span>
+        </div>
+
+        <!-- Título Principal: THREE REX con letras juguetonas multicolor pastel -->
+        <h1 aria-label="THREE REX" class="font-display font-bold text-5xl sm:text-6xl md:text-7xl tracking-wider leading-none select-none my-1 drop-shadow-2xs">
+          <span class="text-salviaPastel">T</span><span class="text-lavandaPastel">H</span><span class="text-rosaPastel">R</span><span class="text-amarilloPastel">E</span><span class="text-salviaPastel">E</span>
+          <span class="inline-block w-2 sm:w-3"></span>
+          <span class="text-rosaPastel">R</span><span class="text-lavandaPastel">E</span><span class="text-amarilloPastel">X</span>
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="font-body font-bold text-base sm:text-lg md:text-xl text-tinta/80 mt-2.5">
+          Acompáñanos a celebrar los <span class="text-rosaFuerte">¡3 años!</span> de
+        </p>
+
+        <!-- Nombre destacado de la festejada: Elina -->
+        <div class="relative inline-block my-1.5 md:my-2.5">
+          <span class="font-script text-6xl sm:text-7xl md:text-8xl text-rosaPastel drop-shadow-2xs block leading-tight px-3">
+            Elina
+          </span>
+          <div class="mx-auto mt-1 h-1.5 w-28 md:w-36 rounded-full bg-gradient-to-r from-salviaPastel via-amarilloPastel to-lavandaPastel opacity-80"></div>
+        </div>
+
+        <!-- Fecha Principal -->
+        <div class="mt-4">
+          <p class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-tinta tracking-wide">
+            Sábado, 23 de Enero
+          </p>
+          <p class="font-body font-bold text-sm sm:text-base text-salviaPastel tracking-[0.25em] uppercase mt-0.5">
+            2027
+          </p>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- CUENTA REGRESIVA CON EL FORMATO EXACTO SOLICITADO       -->
+        <!-- ======================================================= -->
+        <div class="mt-6 bg-cremaSuave rounded-3xl p-4 sm:p-5 md:p-6 border-2 border-rosaPastel/35 shadow-tarjeta max-w-md md:max-w-lg mx-auto">
+          <p class="font-display font-bold text-xl sm:text-2xl text-lavandaPastel tracking-wide">
+            Faltan
+          </p>
+
+          <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-3 my-3" role="timer" aria-live="polite">
+            <div class="bg-white rounded-2xl py-2.5 px-1 border border-rosaPastel/50 shadow-2xs">
+              <span id="cd-days" class="block font-display font-bold text-2xl sm:text-3xl text-rosaFuerte">--</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tinta/65">Días</span>
+            </div>
+            <div class="bg-white rounded-2xl py-2.5 px-1 border border-salviaPastel/50 shadow-2xs">
+              <span id="cd-hours" class="block font-display font-bold text-2xl sm:text-3xl text-salviaPastel">--</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tinta/65">Horas</span>
+            </div>
+            <div class="bg-white rounded-2xl py-2.5 px-1 border border-lavandaPastel/50 shadow-2xs">
+              <span id="cd-minutes" class="block font-display font-bold text-2xl sm:text-3xl text-lavandaPastel">--</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tinta/65">Min</span>
+            </div>
+            <div class="bg-white rounded-2xl py-2.5 px-1 border border-amarilloPastel/60 shadow-2xs">
+              <span id="cd-seconds" class="block font-display font-bold text-2xl sm:text-3xl text-amber-500">--</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tinta/65">Seg</span>
+            </div>
+          </div>
+
+          <p class="font-script text-2xl sm:text-3xl text-rosaPastel leading-snug">
+            Para rugir de alegría
+          </p>
+
+          <p id="cd-message" class="hidden mt-2 font-body font-bold text-salviaPastel text-sm sm:text-base">
+            🎉 ¡Hoy celebramos los 3 años de Elina!
+          </p>
+        </div>
+      </header>
+
+      <!-- Separador botánico pastel -->
+      <div class="flex items-center justify-center gap-3 px-8 md:px-14 py-1 opacity-75" aria-hidden="true">
+        <span class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-rosaPastel/50 to-transparent rounded-full"></span>
+        <span class="text-amarilloPastel text-base">✿</span>
+        <span class="h-0.5 flex-1 bg-gradient-to-r from-transparent via-salviaPastel/50 to-transparent rounded-full"></span>
+      </div>
+
+      <!-- Cuadrícula responsiva: 2 columnas en escritorio, 1 en móviles Android/iOS -->
+      <!-- Ambas tarjetas comparten la misma estructura: ícono, título, subtítulo, lugar, fecha/hora, dirección y mapa -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 px-5 py-6 sm:px-8 md:px-10 items-stretch">
+
+        <!-- ========================================================= -->
+        <!-- 2. SECCIÓN DE MISA DE PRESENTACIÓN                        -->
+        <!-- ========================================================= -->
+        <section class="reveal flex" aria-labelledby="titulo-misa">
+          <div class="w-full flex flex-col bg-cremaSuave rounded-3xl p-6 border-2 border-lavandaPastel/40 shadow-tarjeta text-center relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-lavandaPastel via-amarilloPastel to-lavandaPastel"></div>
+
+            <!-- Ícono capilla -->
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-lavandaSuave flex items-center justify-center mb-3 border border-lavandaPastel/35">
+              <svg viewBox="0 0 48 48" fill="none" class="w-8 h-8" aria-hidden="true">
+                <path d="M24 6V16M19.5 10.5H28.5" stroke="#A692C8" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M12 24L24 15L36 24V40H12V24Z" fill="#A692C8" fill-opacity="0.25" stroke="#A692C8" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M20 40V31C20 28.8 21.8 27 24 27C26.2 27 28 28.8 28 31V40" stroke="#A692C8" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M6 40H42" stroke="#A692C8" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <h2 id="titulo-misa" class="font-display font-bold text-2xl sm:text-[26px] text-tinta">
+              Misa de Presentación
+            </h2>
+            <p class="text-xs font-bold uppercase tracking-widest text-lavandaPastel mt-1">
+              Acción de gracias
+            </p>
+
+            <!-- Lugar -->
+            <div class="mt-3 md:min-h-[4.25rem] flex items-center justify-center">
+              <p id="misa-lugar" class="font-display font-bold text-xl sm:text-2xl leading-tight text-lavandaPastel">
+                Convento de San Gabriel Arcángel
+              </p>
+            </div>
+
+            <!-- Fecha y hora -->
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-tinta">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-lavandaPastel/40">
+                <span aria-hidden="true">📅</span><span>Sábado 23 de enero</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-lavandaPastel/40">
+                <span aria-hidden="true">⏰</span><span id="misa-hora">11:00 a.m.</span>
+              </span>
+              <span id="misa-badge" class="hidden"></span>
+            </div>
+
+            <!-- Dirección + copiar -->
+            <div class="mt-4 md:min-h-[5.25rem] flex items-center justify-between gap-2.5 bg-white rounded-2xl p-3.5 border border-lavandaPastel/40 text-left">
+              <address id="misa-direccion" class="not-italic flex-1 text-xs sm:text-sm text-tinta/85 leading-relaxed font-semibold">
+                Calle 2 Nte. 4, Centro, 72760 San Pedro Cholula, Pue.
+              </address>
+              <button
+                id="btn-copy-misa"
+                type="button"
+                title="Copiar dirección"
+                aria-label="Copiar dirección del templo"
+                class="shrink-0 inline-flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-lavandaSuave/70 hover:bg-lavandaSuave active:scale-95 text-lavandaPastel border border-lavandaPastel/45 transition-all"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="copy-label text-[11px] font-body font-bold leading-none">Copiar</span>
+              </button>
+            </div>
+
+            <!-- Mapa (siempre al fondo de la tarjeta) -->
+            <div class="flex-1 min-h-[1rem]" aria-hidden="true"></div>
+            <a
+              id="btn-maps-misa"
+              href="https://www.google.com/maps/search/?api=1&query=Convento+de+San+Gabriel+Arc%C3%A1ngel,+Calle+2+Nte.+4,+Centro,+72760+San+Pedro+Cholula,+Pue."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-lavandaPastel hover:opacity-95 active:scale-[0.98] text-white font-body font-bold text-sm sm:text-base shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Ver ubicación en Google Maps</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. SECCIÓN DE RECEPCIÓN Y FIESTA                          -->
+        <!-- ========================================================= -->
+        <section class="reveal flex" aria-labelledby="titulo-fiesta">
+          <div class="w-full flex flex-col bg-cremaSuave rounded-3xl p-6 border-2 border-salviaPastel/45 shadow-tarjeta text-center relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-salviaPastel via-rosaPastel to-amarilloPastel"></div>
+
+            <!-- Ícono globos -->
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-salviaSuave flex items-center justify-center mb-3 border border-salviaPastel/35">
+              <svg viewBox="0 0 48 48" fill="none" class="w-8 h-8" aria-hidden="true">
+                <ellipse cx="18" cy="18" rx="9" ry="11" fill="#F29EB4" fill-opacity="0.7" stroke="#E06D8D" stroke-width="2" />
+                <ellipse cx="31" cy="21" rx="8.5" ry="10.5" fill="#82B5A0" fill-opacity="0.55" stroke="#82B5A0" stroke-width="2" />
+                <path d="M18 29C18 34 15 37 17 42" stroke="#E06D8D" stroke-width="2" stroke-linecap="round" />
+                <path d="M31 31.5C31 36 33 38 30 42" stroke="#82B5A0" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <h2 id="titulo-fiesta" class="font-display font-bold text-2xl sm:text-[26px] text-tinta">
+              Recepción y Fiesta
+            </h2>
+            <p class="text-xs font-bold uppercase tracking-widest text-salviaPastel mt-1">
+              ¡A celebrar en grande!
+            </p>
+
+            <!-- Lugar -->
+            <div class="mt-3 md:min-h-[4.25rem] flex items-center justify-center">
+              <p class="font-display font-bold text-xl sm:text-2xl leading-tight text-salviaPastel">
+                La Terraza de San Pedro
+              </p>
+            </div>
+
+            <!-- Fecha y hora -->
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm font-bold text-tinta">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-salviaPastel/45">
+                <span aria-hidden="true">📅</span><span>Sábado 23 de enero</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-salviaPastel/45">
+                <span aria-hidden="true">🎈</span><span id="recepcion-hora">A partir de la 1:00 p.m.</span>
+              </span>
+              <span id="recepcion-badge" class="hidden"></span>
+            </div>
+
+            <!-- Dirección + copiar -->
+            <div class="mt-4 md:min-h-[5.25rem] flex items-center justify-between gap-2.5 bg-white rounded-2xl p-3.5 border border-salviaPastel/40 text-left">
+              <address id="salon-direccion" class="not-italic flex-1 text-xs sm:text-sm text-tinta/85 leading-relaxed font-semibold">
+                C. 15 Pte. 707A, Barrio de Sta. María Xixitla, 72762 San Pedro Cholula, Pue.
+              </address>
+              <button
+                id="btn-copy-address"
+                type="button"
+                title="Copiar dirección"
+                aria-label="Copiar dirección del salón"
+                class="shrink-0 inline-flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-salviaSuave/60 hover:bg-salviaSuave active:scale-95 text-salviaPastel border border-salviaPastel/45 transition-all"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-btn-text" class="text-[11px] font-body font-bold leading-none">Copiar</span>
+              </button>
+            </div>
+
+            <!-- Mapa (siempre al fondo de la tarjeta) -->
+            <div class="flex-1 min-h-[1rem]" aria-hidden="true"></div>
+            <a
+              id="btn-maps"
+              href="https://maps.app.goo.gl/BD8kZjaCfSbaBcmN6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-salviaPastel hover:opacity-95 active:scale-[0.98] text-white font-body font-bold text-sm sm:text-base shadow-sm transition-all"
+            >
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Ver ubicación en Google Maps</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Agendar en calendario (junto al itinerario) -->
+      <div class="reveal px-5 pb-6 sm:px-8 md:px-10 -mt-1 text-center">
+        <div class="max-w-sm mx-auto">
+        <!-- Botón secundario: Agendar en mi Calendario (.ics) -->
+        <button
+          id="btn-add-calendar"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amarilloSuave hover:bg-amarilloPastel/35 active:scale-[0.98] text-tinta border border-amarilloPastel font-body font-bold text-sm sm:text-base shadow-2xs transition-all"
+        >
+          <svg class="w-5 h-5 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M12 14v4"></path>
+            <path d="M10 16h4"></path>
+          </svg>
+          <span>Agendar en mi Calendario</span>
+        </button>
+          <p class="text-xs text-tinta/60 mt-2 font-medium">
+            Compatible con Apple Calendar (iOS) y Google Calendar (Android)
+          </p>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 3B. INVITACIÓN A VENIR DISFRAZADOS                        -->
+      <!-- ========================================================= -->
+      <section class="reveal px-5 pb-5 sm:px-8 md:px-10" aria-labelledby="titulo-disfraz">
+        <div class="relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-amarilloSuave border-2 border-dashed border-amarilloPastel text-center shadow-tarjeta">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-3 border border-amarilloPastel">
+            <svg viewBox="0 0 48 48" fill="none" class="w-9 h-9" aria-hidden="true">
+              <!-- Antifaz de fiesta -->
+              <path d="M6 20C6 16 10 14 16 15C20 15.6 22 17 24 17C26 17 28 15.6 32 15C38 14 42 16 42 20C42 27 37 31 31 30C27 29.4 26 26 24 26C22 26 21 29.4 17 30C11 31 6 27 6 20Z" fill="#F29EB4" fill-opacity="0.55" stroke="#E06D8D" stroke-width="2.2" stroke-linejoin="round" />
+              <ellipse cx="16" cy="22" rx="4" ry="3" fill="#FFFFFF" stroke="#E06D8D" stroke-width="1.8" />
+              <ellipse cx="32" cy="22" rx="4" ry="3" fill="#FFFFFF" stroke="#E06D8D" stroke-width="1.8" />
+              <path d="M24 9L25.4 12.2L29 12.5L26.3 14.8L27.1 18.2L24 16.4L20.9 18.2L21.7 14.8L19 12.5L22.6 12.2Z" fill="#F5CA6B" />
+              <path d="M10 36L12 34M38 36L36 34M24 40V37" stroke="#A692C8" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <h2 id="titulo-disfraz" class="font-display font-bold text-2xl sm:text-3xl text-tinta">
+            Dress for party!
+          </h2>
+          <p class="text-sm sm:text-base text-tinta/85 mt-3 max-w-md mx-auto leading-relaxed font-semibold">
+            Aquí no hay código de vestimenta: puedes venir en pijama, con tu atuendo más formal o disfrazado de princesa o superhéroe.
+          </p>
+          <p class="font-script text-xl sm:text-2xl text-rosaPastel mt-2">
+            ¡Vamos a divertirnos!
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3C. MESA DE REGALOS (SIN COMPROMISO)                      -->
+      <!-- ========================================================= -->
+      <section class="reveal px-5 pb-5 sm:px-8 md:px-10" aria-labelledby="titulo-regalos">
+        <div class="rounded-3xl p-6 sm:p-7 bg-lavandaSuave/60 border-2 border-lavandaPastel/40 text-center shadow-tarjeta">
+          <div class="mx-auto w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-3 border border-lavandaPastel/40">
+            <svg viewBox="0 0 48 48" fill="none" class="w-9 h-9" aria-hidden="true">
+              <!-- Cajita de regalo -->
+              <rect x="9" y="20" width="30" height="20" rx="3" fill="#F29EB4" fill-opacity="0.45" stroke="#E06D8D" stroke-width="2.2" />
+              <rect x="7" y="14" width="34" height="8" rx="2.5" fill="#FFFFFF" stroke="#E06D8D" stroke-width="2.2" />
+              <path d="M24 14V40" stroke="#A692C8" stroke-width="3" />
+              <path d="M24 14C21 8 14 8 15 12C16 15 21 14 24 14Z M24 14C27 8 34 8 33 12C32 15 27 14 24 14Z" fill="#C3B1E1" stroke="#A692C8" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h2 id="titulo-regalos" class="font-display font-bold text-2xl sm:text-3xl text-tinta">
+            Mesa de regalos
+          </h2>
+          <p class="font-script text-xl sm:text-2xl text-lavandaPastel mt-1">
+            con todo el cariño
+          </p>
+          <p class="text-sm sm:text-base text-tinta/85 mt-3 max-w-md mx-auto leading-relaxed font-semibold">
+            Lo más importante para nosotros es que nos acompañes a celebrar a Elina: tu presencia es el mejor regalo. Si además quieres tener un detallito con ella, aquí te dejamos una idea, sin ningún compromiso.
+          </p>
+
+          <!-- Datos de la mesa (se muestran solo si están configurados en CONFIG) -->
+          <div id="regalos-detalle" class="hidden mt-5 max-w-sm mx-auto bg-white rounded-2xl p-4 border border-lavandaPastel/40">
+            <p id="regalos-tienda" class="font-display font-bold text-xl text-lavandaPastel"></p>
+            <p id="regalos-evento-wrap" class="text-sm font-bold text-tinta/80 mt-1">
+              Número de evento: <span id="regalos-evento" class="text-tinta"></span>
+            </p>
+            <a
+              id="btn-regalos"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden mt-3 w-full items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-lavandaPastel hover:opacity-95 active:scale-[0.98] text-white font-body font-bold text-sm sm:text-base transition-all"
+            >
+              <span>Ver mesa de regalos</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4. CONFIRMACIÓN DE ASISTENCIA (CIERRE)                   -->
+      <!-- ========================================================= -->
+      <section class="reveal px-5 pt-2 pb-4 sm:px-8 md:px-10" aria-labelledby="titulo-rsvp">
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-rosaSuave/55 via-white to-lavandaSuave/55 border-2 border-rosaPastel/45 text-center shadow-tarjeta">
+
+          <h2 id="titulo-rsvp" class="font-display font-bold text-2xl sm:text-3xl text-tinta">
+            Confirma tu Asistencia
+          </h2>
+          <p class="text-sm sm:text-base text-tinta/80 mt-2 max-w-md mx-auto leading-relaxed font-medium">
+            Tu presencia hará este día aún más mágico para Elina. Por favor confírmanos si nos acompañarás en esta celebración.
+          </p>
+          <p class="inline-flex items-center gap-2 mt-4 px-4 py-1.5 rounded-full bg-white border-2 border-dashed border-rosaPastel text-rosaFuerte font-display font-bold text-base sm:text-lg">
+            <span aria-hidden="true">⏳</span>
+            <span>Confirma antes del 8 de enero</span>
+          </p>
+
+          <div class="max-w-md mx-auto mt-5">
+            <!-- Botón principal hacia Google Forms -->
+            <a
+              id="btn-rsvp"
+              href="https://forms.gle/YK9qfJ4ntsbMKxY8A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-rosaFuerte to-rosaPastel hover:brightness-105 active:scale-[0.98] text-white font-body font-bold text-base sm:text-lg shadow-md shadow-rosaPastel/50 transition-all"
+            >
+              <span>💌</span>
+              <span>Confirmar Asistencia</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 5. ESCENA INFERIOR: GRID 3 COLUMNAS EQUILIBRADAS          -->
+      <!-- ========================================================= -->
+      <section class="reveal px-4 pt-3 pb-2 sm:px-8 md:px-10" aria-label="Ilustración inferior de dinosaurios pastel">
+        <div class="grid grid-cols-3 gap-2 sm:gap-5 md:gap-8 items-end w-full max-w-2xl mx-auto">
+
+          <!-- COLUMNA IZQUIERDA: Brontosaurio Lavanda con Moñito -->
+          <div class="w-full max-w-[145px] sm:max-w-[175px] justify-self-start">
+            <svg viewBox="0 0 220 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Tierno brontosaurio lavanda con moñito pastel">
+              <!-- Sombra del suelo -->
+              <ellipse cx="110" cy="204" rx="70" ry="9" fill="#C3B1E1" fill-opacity="0.24" />
+
+              <!-- Globito rosa pastel suave detrás -->
+              <g class="animate-float-soft">
+                <path d="M112 72 C116 102, 114 128, 108 144" fill="none" stroke="#C3B1E1" stroke-width="2" stroke-linecap="round" />
+                <ellipse cx="112" cy="50" rx="18" ry="22" fill="#F4A6B8" />
+                <path d="M105 42 C106 36, 110 34, 114 34" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Colita curva, cuerpo y cuello largo del Brontosaurio -->
+              <path d="M22 174 C46 172, 66 156, 80 138 C96 120, 134 120, 146 138 L146 84 C146 58, 186 58, 186 84 C186 102, 170 107, 160 104 L160 152 C162 166, 156 180, 146 185 L146 196 C146 202, 130 202, 130 196 L130 185 L98 185 L98 196 C98 202, 82 202, 82 196 L82 183 C60 185, 38 185, 22 174 Z" fill="#C3B1E1" />
+
+              <!-- Patitas posteriores -->
+              <rect x="115" y="181" width="14" height="17" rx="7" fill="#A692C8" />
+              <rect x="68" y="179" width="14" height="17" rx="7" fill="#A692C8" />
+
+              <!-- Manchitas lilas -->
+              <circle cx="100" cy="143" r="6" fill="#DDD2F0" />
+              <circle cx="114" cy="150" r="4.8" fill="#DDD2F0" />
+              <circle cx="88" cy="155" r="4.2" fill="#DDD2F0" />
+
+              <!-- Moñito rosa en la cabeza -->
+              <g transform="translate(162, 62) rotate(-12)">
+                <path d="M0 0 L-14 -9 C-18 -2, -18 5, -14 9 Z" fill="#F4A6B8" />
+                <path d="M0 0 L14 -9 C18 -2, 18 5, 14 9 Z" fill="#F4A6B8" />
+                <circle cx="0" cy="0" r="4.2" fill="#E06D8D" />
+              </g>
+
+              <!-- Ojito cerrado dulce -->
+              <path d="M164 80 C168 74, 175 74, 179 80" fill="none" stroke="#4D4259" stroke-width="2.7" stroke-linecap="round" />
+              <!-- Mejilla -->
+              <ellipse cx="175" cy="90" rx="5.5" ry="3.5" fill="#F4A6B8" fill-opacity="0.7" />
+              <!-- Sonrisa -->
+              <path d="M166 97 C172 101, 179 100, 183 95" fill="none" stroke="#4D4259" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- COLUMNA CENTRAL: Palmera Tropical Pastel + Dos Mariposas -->
+          <div class="w-full max-w-[125px] sm:max-w-[150px] justify-self-center">
+            <svg viewBox="0 0 180 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Palmera tropical pastel con dos mariposas">
+              <!-- Sombra del suelo -->
+              <ellipse cx="90" cy="204" rx="46" ry="8" fill="#9DC8B9" fill-opacity="0.22" />
+
+              <!-- Tronco rayado pastel -->
+              <path d="M80 202 L85 112 L95 112 L100 202 Z" fill="#E8C7B8" />
+              <path d="M82 182 L98 177 M83 158 L97 153 M84 134 L96 130" stroke="#D4AA98" stroke-width="2.4" stroke-linecap="round" />
+
+              <!-- Hojas de palmera salvia -->
+              <ellipse cx="90" cy="96" rx="10" ry="24" fill="#9DC8B9" />
+              <ellipse cx="68" cy="106" rx="24" ry="10" transform="rotate(-18 68 106)" fill="#B4D7CB" />
+              <ellipse cx="112" cy="106" rx="24" ry="10" transform="rotate(18 112 106)" fill="#B4D7CB" />
+              <ellipse cx="73" cy="122" rx="18" ry="8" transform="rotate(-40 73 122)" fill="#9DC8B9" />
+              <ellipse cx="107" cy="122" rx="18" ry="8" transform="rotate(40 107 122)" fill="#9DC8B9" />
+
+              <!-- Mariposita amarilla izquierda -->
+              <g transform="translate(42, 162) rotate(-12)" class="animate-wiggle-gentle">
+                <ellipse cx="-7" cy="-5" rx="8.5" ry="6" fill="#F7D488" />
+                <ellipse cx="7" cy="-5" rx="8.5" ry="6" fill="#F7D488" />
+                <ellipse cx="-6" cy="5" rx="6" ry="4.8" fill="#FCE5AD" />
+                <ellipse cx="6" cy="5" rx="6" ry="4.8" fill="#FCE5AD" />
+                <rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#6E5D4F" />
+              </g>
+
+              <!-- Mariposita rosa derecha -->
+              <g transform="translate(138, 162) rotate(12)" class="animate-wiggle-gentle" style="animation-delay: 0.9s">
+                <ellipse cx="-7" cy="-5" rx="8.5" ry="6" fill="#F4A6B8" />
+                <ellipse cx="7" cy="-5" rx="8.5" ry="6" fill="#F4A6B8" />
+                <ellipse cx="-6" cy="5" rx="6" ry="4.8" fill="#FAD0DC" />
+                <ellipse cx="6" cy="5" rx="6" ry="4.8" fill="#FAD0DC" />
+                <rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#6E4F59" />
+              </g>
+
+              <!-- Florecita central en la base -->
+              <g transform="translate(90, 192) scale(0.75)">
+                <circle cx="0" cy="-8" r="5.5" fill="#F4A6B8" />
+                <circle cx="7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="0" cy="0" r="4" fill="#F7D488" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- COLUMNA DERECHA: Diplodocus Amarillo Pastel con Tutú Terracota Suave -->
+          <div class="w-full max-w-[145px] sm:max-w-[175px] justify-self-end">
+            <svg viewBox="0 0 220 220" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" class="block w-full h-auto" role="img" aria-label="Tierno diplodocus amarillo pastel con tutú y florecita">
+              <!-- Sombra del suelo -->
+              <ellipse cx="110" cy="204" rx="66" ry="9" fill="#F7D488" fill-opacity="0.28" />
+
+              <!-- Placas dorsales rosa pastel -->
+              <circle cx="102" cy="108" r="5.5" fill="#F4A6B8" />
+              <circle cx="107" cy="124" r="5.5" fill="#F4A6B8" />
+              <circle cx="112" cy="140" r="5.5" fill="#F4A6B8" />
+
+              <!-- Cuerpo, cuello y colita levantada mirando hacia el centro -->
+              <path d="M56 84 C56 58, 100 58, 100 84 L100 138 C119 138, 136 150, 146 167 C160 162, 172 148, 177 131 C182 121, 192 126, 187 143 C180 169, 160 186, 136 188 L136 196 C136 202, 119 202, 119 196 L119 188 L88 188 L88 196 C88 202, 71 202, 71 196 L71 179 C61 167, 56 148, 56 84 Z" fill="#F7D488" />
+
+              <!-- Patitas posteriores -->
+              <rect x="102" y="183" width="14" height="17" rx="7" fill="#EBC263" />
+              <rect x="78" y="181" width="14" height="17" rx="7" fill="#EBC263" />
+
+              <!-- Faldita / Tutú festoneado terracota suave -->
+              <path d="M66 164 C85 171, 121 171, 146 162 L153 179 C143 185, 134 185, 126 180 C117 186, 105 186, 95 180 C85 186, 73 186, 63 180 Z" fill="#E5987E" />
+
+              <!-- Bracito tierno -->
+              <path d="M68 128 C58 128, 53 135, 59 140 C64 143, 70 140, 72 136" fill="#EBC263" />
+
+              <!-- Florecita rosa en la cabecita -->
+              <g transform="translate(86, 64) scale(0.85)">
+                <circle cx="0" cy="-8" r="5.5" fill="#F4A6B8" />
+                <circle cx="7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-4.5" cy="6.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="-7.5" cy="-2.5" r="5.5" fill="#F4A6B8" />
+                <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+              </g>
+
+              <!-- Ojito cerrado dulce -->
+              <path d="M63 80 C67 74, 74 74, 78 80" fill="none" stroke="#5E5238" stroke-width="2.7" stroke-linecap="round" />
+              <!-- Mejilla -->
+              <ellipse cx="68" cy="90" rx="5.5" ry="3.5" fill="#F4A6B8" fill-opacity="0.7" />
+              <!-- Sonrisa -->
+              <path d="M58 97 C64 101, 72 100, 76 95" fill="none" stroke="#5E5238" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 6. PIE DE PÁGINA                                          -->
+      <!-- ========================================================= -->
+      <footer class="px-6 pt-3 pb-8 text-center">
+        <p class="font-script text-3xl sm:text-4xl text-lavandaPastel">
+          ¡Te esperamos para rugir de alegría!
+        </p>
+        <p class="text-xs font-bold text-tinta/55 mt-2">
+          Con mucho cariño • Los 3 años de Elina
+        </p>
+
+        <button
+          id="btn-confetti"
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cremaSuave hover:bg-rosaSuave border border-rosaPastel/50 text-xs font-body font-bold text-rosaFuerte transition-all active:scale-95"
+        >
+          <span>✨</span>
+          <span>Lanzar confeti pastel</span>
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- NOTIFICACIÓN TOAST                                        -->
+  <!-- ========================================================= -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2 px-5 py-3 rounded-full bg-tinta text-white font-body font-bold text-sm shadow-xl">
+      <span id="toast-icon">✨</span>
+      <span id="toast-message">¡Listo!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PARA CONFIGURACIÓN DE GOOGLE FORMS                  -->
+  <!-- ========================================================= -->
+  <div
+    id="rsvp-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-tinta/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-7 border-2 border-rosaPastel/60 shadow-2xl text-center">
+      <div class="mx-auto w-14 h-14 rounded-2xl bg-rosaSuave flex items-center justify-center text-3xl mb-3">
+        📝
+      </div>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-tinta">
+        Enlace de Google Forms pendiente
+      </h3>
+      <p class="text-sm text-tinta/80 mt-2 leading-relaxed">
+        El enlace actual es de ejemplo. Para activar la confirmación real de tus invitados, abre el código y reemplaza <code class="px-1.5 py-0.5 rounded bg-lavandaSuave text-lavandaPastel font-bold">CONFIG.googleFormUrl</code> por el enlace de tu Google Form.
+      </p>
+
+      <div class="mt-5 flex flex-col gap-2.5">
+        <a
+          href="https://docs.google.com/forms/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-rosaFuerte hover:opacity-95 text-white font-body font-bold text-sm transition-all"
+        >
+          <span>Abrir Google Forms (enlace de prueba)</span>
+        </a>
+        <button
+          id="btn-close-modal"
+          type="button"
+          class="w-full px-5 py-3 rounded-2xl bg-cremaSuave hover:bg-lavandaSuave/60 text-tinta border border-tinta/15 font-body font-bold text-sm transition-all"
+        >
+          Entendido, cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA INTERACTIVA Y CONFIGURACIÓN                        -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * ============================================================
+     * CONFIGURACIÓN FÁCIL DE EDITAR
+     * Actualiza estos valores cuando tengas los horarios listos.
+     * ============================================================
+     */
+    const CONFIG = {
+      googleFormUrl: "https://forms.gle/YK9qfJ4ntsbMKxY8A",
+      horaMisa: "11:00 a.m.",
+      lugarMisa: "Convento de San Gabriel Arcángel",
+      direccionMisa: "Calle 2 Nte. 4, Centro, 72760 San Pedro Cholula, Pue.",
+      horaRecepcion: "A partir de la 1:00 p.m.",
+      // Mesa de regalos: deja vacío lo que no aplique y esa parte no se muestra
+      regalosTienda: "Amazon México",
+      regalosNumeroEvento: "",  // p. ej. "51234567"
+      regalosUrl: "https://www.amazon.com.mx/registries/gl/guest-view/U1FMQSKJMCCE",
+      // Datos del evento para la cuenta regresiva y el archivo .ics
+      nombreFestejada: "Elina",
+      fechaEventoISO: "2027-01-23T11:00:00",
+      salonNombre: "La Terraza de San Pedro",
+      salonDireccion: "C. 15 Pte. 707A, Barrio de Sta. María Xixitla, 72762 San Pedro Cholula, Pue.",
+      mapsUrl: "https://maps.app.goo.gl/BD8kZjaCfSbaBcmN6"
+    };
+
+    /* ------------------------------------------------------------
+     * Notificación toast (mensajito flotante)
+     * ------------------------------------------------------------ */
+    let toastTimer;
+    function showToast(message, icon = "✨") {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      const iconEl = document.getElementById("toast-icon");
+      if (!toast) return;
+      if (msgEl) msgEl.textContent = message;
+      if (iconEl) iconEl.textContent = icon;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2600);
+    }
+
+    /* ------------------------------------------------------------
+     * 1. Inicialización de datos dinámicos desde CONFIG
+     * ------------------------------------------------------------ */
+    function initEventDetails() {
+      const misaHoraEl = document.getElementById("misa-hora");
+      const misaBadgeEl = document.getElementById("misa-badge");
+      const misaLugarEl = document.getElementById("misa-lugar");
+      const recepcionHoraEl = document.getElementById("recepcion-hora");
+      const recepcionBadgeEl = document.getElementById("recepcion-badge");
+      const mapsLinkEl = document.getElementById("btn-maps");
+      const rsvpLinkEl = document.getElementById("btn-rsvp");
+
+      if (misaHoraEl) misaHoraEl.textContent = CONFIG.horaMisa;
+      if (misaLugarEl) misaLugarEl.textContent = CONFIG.lugarMisa;
+      if (recepcionHoraEl) recepcionHoraEl.textContent = CONFIG.horaRecepcion;
+      if (mapsLinkEl) mapsLinkEl.href = CONFIG.mapsUrl;
+      if (rsvpLinkEl && CONFIG.googleFormUrl) rsvpLinkEl.href = CONFIG.googleFormUrl;
+
+      // Mesa de regalos
+      const regDetalle = document.getElementById("regalos-detalle");
+      const regTienda = document.getElementById("regalos-tienda");
+      const regEventoWrap = document.getElementById("regalos-evento-wrap");
+      const regEvento = document.getElementById("regalos-evento");
+      const regBtn = document.getElementById("btn-regalos");
+      const tienda = (CONFIG.regalosTienda || "").trim();
+      const numEvento = (CONFIG.regalosNumeroEvento || "").trim();
+      const regUrl = (CONFIG.regalosUrl || "").trim();
+      if (regDetalle && (tienda || numEvento || regUrl)) {
+        regDetalle.classList.remove("hidden");
+        if (regTienda) { regTienda.textContent = tienda; regTienda.classList.toggle("hidden", !tienda); }
+        if (regEvento) regEvento.textContent = numEvento;
+        if (regEventoWrap) regEventoWrap.classList.toggle("hidden", !numEvento);
+        if (regBtn && regUrl) { regBtn.href = regUrl; regBtn.classList.remove("hidden"); regBtn.classList.add("inline-flex"); }
+      }
+
+      if (misaBadgeEl && !CONFIG.horaMisa.toLowerCase().includes("confirmar")) {
+        misaBadgeEl.classList.add("hidden");
+      }
+      if (recepcionBadgeEl && !CONFIG.horaRecepcion.toLowerCase().includes("confirmar")) {
+        recepcionBadgeEl.classList.add("hidden");
+      }
+    }
+
+    /* ------------------------------------------------------------
+     * 6. Botón Confirmar Asistencia (Google Forms directo)
+     * ------------------------------------------------------------ */
+    function setupRsvpButton() {
+      const rsvpBtn = document.getElementById("btn-rsvp");
+      const modal = document.getElementById("rsvp-modal");
+      const closeModalBtn = document.getElementById("btn-close-modal");
+      if (!rsvpBtn) return;
+
+      rsvpBtn.addEventListener("click", (e) => {
+        const url = (CONFIG.googleFormUrl || "").trim();
+        if (!url || url.includes("TU_FORMULARIO_AQUI")) {
+          e.preventDefault();
+          if (modal) {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          }
+        }
+      });
+
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener("click", () => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        });
+      }
+    }
+
+    /* ------------------------------------------------------------
+     * 3. Cuenta Regresiva en tiempo real hacia el 23 de Enero 2027
+     * ------------------------------------------------------------ */
+    function startCountdown() {
+      const targetDate = new Date(CONFIG.fechaEventoISO).getTime();
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-minutes");
+      const secsEl = document.getElementById("cd-seconds");
+      const msgEl = document.getElementById("cd-message");
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minsEl.textContent = "00";
+          secsEl.textContent = "00";
+          if (msgEl) msgEl.classList.remove("hidden");
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, "0");
+        hoursEl.textContent = String(hours).padStart(2, "0");
+        minsEl.textContent = String(minutes).padStart(2, "0");
+        secsEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    /* ------------------------------------------------------------
+     * 4. Copiar dirección al portapapeles (compatible iOS/Android/iFrame)
+     * ------------------------------------------------------------ */
+    function setupCopyAddress() {
+      const copyBtn = document.getElementById("btn-copy-address");
+      const copyBtnText = document.getElementById("copy-btn-text");
+      if (!copyBtn) return;
+
+      // Copiar dirección del templo (misa)
+      const copyMisaBtn = document.getElementById("btn-copy-misa");
+      if (copyMisaBtn) {
+        copyMisaBtn.addEventListener("click", () => {
+          const label = copyMisaBtn.querySelector(".copy-label");
+          try {
+            const t = document.createElement("textarea");
+            t.value = `${CONFIG.lugarMisa}, ${CONFIG.direccionMisa}`;
+            t.setAttribute("readonly", "");
+            t.style.position = "fixed";
+            t.style.opacity = "0";
+            document.body.appendChild(t);
+            t.select();
+            t.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            document.body.removeChild(t);
+            if (label) {
+              label.textContent = "¡Copiada!";
+              setTimeout(() => { label.textContent = "Copiar"; }, 2400);
+            }
+            showToast("¡Dirección del templo copiada!", "⛪");
+          } catch (err) {
+            showToast("No se pudo copiar automáticamente.", "⚠️");
+          }
+        });
+      }
+
+      copyBtn.addEventListener("click", () => {
+        const fullAddress = `${CONFIG.salonNombre}, ${CONFIG.salonDireccion}`;
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = fullAddress;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+
+          if (copyBtnText) {
+            const original = copyBtnText.textContent;
+            copyBtnText.textContent = "¡Copiada!";
+            setTimeout(() => {
+              copyBtnText.textContent = original;
+            }, 2400);
+          }
+          showToast("¡Dirección copiada!", "📍");
+        } catch (err) {
+          showToast("No se pudo copiar automáticamente.", "⚠️");
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+     * 5. Generar y descargar archivo .ICS (iOS y Android)
+     * ------------------------------------------------------------ */
+    function setupCalendarDownload() {
+      const calBtn = document.getElementById("btn-add-calendar");
+      if (!calBtn) return;
+
+      calBtn.addEventListener("click", () => {
+        try {
+          const icsLines = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Invitacion Elina Three-Rex//ES",
+            "CALSCALE:GREGORIAN",
+            "METHOD:PUBLISH",
+            "BEGIN:VEVENT",
+            "UID:elina-three-rex-20270123@invitacion",
+            "DTSTAMP:20261128T000000Z",
+            "DTSTART;VALUE=DATE:20270123",
+            "DTEND;VALUE=DATE:20270124",
+            `SUMMARY:Cumpleaños #3 de ${CONFIG.nombreFestejada} (Three-Rex)`,
+            `DESCRIPTION:¡Acompáñanos a celebrar los 3 años de ${CONFIG.nombreFestejada}!\\nMisa de Presentación: ${CONFIG.horaMisa} (${CONFIG.lugarMisa})\\nRecepción: ${CONFIG.salonNombre} (${CONFIG.horaRecepcion})\\nMapa: ${CONFIG.mapsUrl}`,
+            `LOCATION:${CONFIG.salonNombre}, ${CONFIG.salonDireccion}`,
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].join("\r\n");
+
+          const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "Cumpleanos_Elina_ThreeRex.ics";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+          showToast("¡Evento listo para tu calendario!", "📅");
+        } catch (err) {
+          showToast("No se pudo generar el archivo de calendario.", "⚠️");
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+     * 6. Botón Confirmar Asistencia (Google Forms + Modal de aviso)
+     * ------------------------------------------------------------ */
+    function setupRsvpButton() {
+      const rsvpBtn = document.getElementById("btn-rsvp");
+      const modal = document.getElementById("rsvp-modal");
+      const closeModalBtn = document.getElementById("btn-close-modal");
+      if (!rsvpBtn || !modal) return;
+
+      const openModal = () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      };
+
+      const closeModal = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      rsvpBtn.addEventListener("click", () => {
+        const url = (CONFIG.googleFormUrl || "").trim();
+        const isPlaceholder = !url || url.includes("TU_FORMULARIO_AQUI");
+
+        if (isPlaceholder) {
+          openModal();
+        } else {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", closeModal);
+      }
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------
+     * 7. Animación de aparición suave al hacer scroll
+     * ------------------------------------------------------------ */
+    function setupScrollReveal() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
+    /* ------------------------------------------------------------
+     * 8. Confeti Pastel Sutil en Canvas
+     * ------------------------------------------------------------ */
+    function launchPastelConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#F29EB4", "#82B5A0", "#A692C8", "#F5CA6B", "#FCE8EE"];
+      const particles = Array.from({ length: 52 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 1.7 + Math.random() * 2.2,
+        speedX: (Math.random() - 0.5) * 1.4,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.09,
+        shape: Math.random() > 0.45 ? "rect" : "circle",
+        opacity: 0.88
+      }));
+
+      let frameId;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.02) * 0.35;
+          p.rotation += p.rotSpeed;
+
+          if (p.y > canvas.height * 0.78) {
+            p.opacity = Math.max(0, p.opacity - 0.025);
+          }
+
+          if (p.y < canvas.height + 20 && p.opacity > 0.02) {
+            active++;
+            ctx.save();
+            ctx.globalAlpha = p.opacity;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillStyle = p.color;
+
+            if (p.shape === "circle") {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            }
+            ctx.restore();
+          }
+        }
+
+        if (active > 0) {
+          frameId = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(frameId);
+        }
+      }
+
+      animate();
+    }
+
+    /* ------------------------------------------------------------
+     * Arranque general al cargar el documento
+     * ------------------------------------------------------------ */
+    window.addEventListener("DOMContentLoaded", () => {
+      initEventDetails();
+      startCountdown();
+      setupCopyAddress();
+      setupCalendarDownload();
+      setupRsvpButton();
+      setupScrollReveal();
+
+      setTimeout(launchPastelConfetti, 350);
+
+      const confettiBtn = document.getElementById("btn-confetti");
+      if (confettiBtn) {
+        confettiBtn.addEventListener("click", launchPastelConfetti);
+      }
+    });
+  </script>
+</body>
+</html>
